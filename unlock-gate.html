@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Team Sync Checkpoint</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Roboto Condensed', Arial, sans-serif;
+            background-color: #000;
+            background-image: radial-gradient(circle at center, #ff0000 2px, transparent 2px);
+            background-size: 40px 40px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        body::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.9));
+            z-index: -1;
+        }
+
+        .card {
+            width: 400px;
+            padding: 40px 30px;
+            background-color: rgba(0, 0, 0, 0.9);
+            border: 2px solid #ff0000;
+            border-radius: 0;
+            box-shadow: 0 0 20px rgba(255, 0, 0, 0.5);
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .card::before {
+            content: "";
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            border: 1px solid #ff0000;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        h1 {
+            margin-bottom: 30px;
+            color: #ff0000;
+            font-size: 32px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            text-shadow: 0 0 10px rgba(255, 0, 0, 0.7);
+            animation: flicker 1.5s infinite alternate;
+        }
+
+        @keyframes flicker {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+        }
+
+        .input-container {
+            margin-bottom: 25px;
+        }
+
+        input {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #ff0000;
+            background-color: rgba(0, 0, 0, 0.7);
+            font-family: 'Roboto Condensed', Arial, sans-serif;
+            font-size: 16px;
+            color: #00ff00;
+            margin-bottom: 20px;
+            outline: none;
+        }
+
+        input:focus {
+            box-shadow: 0 0 10px rgba(0, 255, 0, 0.5);
+        }
+
+        input::placeholder {
+            color: rgba(0, 255, 0, 0.5);
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            background-color: #000;
+            color: #ff0000;
+            border: 2px solid #ff0000;
+            font-family: 'Roboto Condensed', Arial, sans-serif;
+            font-size: 18px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        button:hover:not(:disabled) {
+            background-color: rgba(255, 0, 0, 0.2);
+            box-shadow: 0 0 15px rgba(255, 0, 0, 0.7);
+        }
+
+        button:disabled {
+            color: #333;
+            border-color: #333;
+            cursor: not-allowed;
+        }
+
+        .message {
+            min-height: 24px;
+            margin-top: 15px;
+            font-size: 16px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .success {
+            color: #00ff00;
+            text-shadow: 0 0 5px rgba(0, 255, 0, 0.7);
+        }
+
+        .error {
+            color: #ff0000;
+            text-shadow: 0 0 5px rgba(255, 0, 0, 0.7);
+        }
+
+        .upside-down {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            font-size: 12px;
+            color: rgba(0, 255, 0, 0.3);
+            transform: rotate(180deg);
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>Upside Down Portal</h1>
+        <div class="input-container">
+            <input type="text" id="passwordInput" placeholder="Enter the password">
+            <button id="nextButton" disabled>Enter the Upside Down</button>
+        </div>
+        <div id="message" class="message"></div>
+        <div class="upside-down"> Eleven is watching... </div>
+    </div>
+
+    <script>
+        const correctPassword = "DEMOGORGAN";
+        const passwordInput = document.getElementById('passwordInput');
+        const nextButton = document.getElementById('nextButton');
+        const messageDiv = document.getElementById('message');
+
+        passwordInput.addEventListener('input', function() {
+            // Convert input to uppercase as user types
+            this.value = this.value.toUpperCase();
+            const enteredPassword = this.value.trim();
+            
+            if (enteredPassword === correctPassword) {
+                messageDiv.textContent = "Password verified";
+                messageDiv.className = "message success";
+                nextButton.disabled = false;
+            } else if (enteredPassword === "") {
+                messageDiv.textContent = "";
+                messageDiv.className = "message";
+                nextButton.disabled = true;
+            } else {
+                messageDiv.textContent = "Incorrect password";
+                messageDiv.className = "message error";
+                nextButton.disabled = true;
+            }
+        });
+
+        nextButton.addEventListener('click', function() {
+            window.location.href = "https://example.com/next-game";
+        });
+
+        // Also allow Enter key to trigger the button
+        passwordInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter' && !nextButton.disabled) {
+                window.location.href = "https://example.com/next-game";
+            }
+        });
+    </script>
+</body>
+</html>

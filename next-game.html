@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Next Game</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Roboto Condensed', Arial, sans-serif;
+            background-color: #000;
+            background-image: radial-gradient(circle at center, #00ff00 2px, transparent 2px);
+            background-size: 40px 40px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        body::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.9));
+            z-index: -1;
+        }
+
+        .card {
+            width: 400px;
+            padding: 40px 30px;
+            background-color: rgba(0, 0, 0, 0.9);
+            border: 2px solid #00ff00;
+            border-radius: 0;
+            box-shadow: 0 0 20px rgba(0, 255, 0, 0.5);
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .card::before {
+            content: "";
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            border: 1px solid #00ff00;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        h1 {
+            margin-bottom: 30px;
+            color: #00ff00;
+            font-size: 32px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            text-shadow: 0 0 10px rgba(0, 255, 0, 0.7);
+            animation: flicker 1.5s infinite alternate;
+        }
+
+        @keyframes flicker {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+        }
+
+        p {
+            margin-bottom: 25px;
+            color: #ff0000;
+            font-size: 18px;
+            line-height: 1.5;
+        }
+
+        .back-link {
+            color: #ff0000;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 16px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 12px 20px;
+            border: 2px solid #ff0000;
+            display: inline-block;
+            transition: all 0.3s ease;
+        }
+
+        .back-link:hover {
+            background-color: rgba(255, 0, 0, 0.2);
+            box-shadow: 0 0 15px rgba(255, 0, 0, 0.7);
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>Welcome to Hawkins Lab</h1>
+        <p>You've successfully entered the Upside Down. The experiment is complete.</p>
+        <a href="unlock-gate.html" class="back-link">Return to Portal</a>
+    </div>
+</body>
+</html>
